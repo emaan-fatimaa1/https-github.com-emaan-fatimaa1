@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">H</div>
+            <span>HelpDesk<span class="logo-dot">.</span></span>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#tickets" class="nav-link">
+                <span>▤</span> All Tickets
+            </a>
+
+            <a href="#create-ticket" class="nav-link">
+                <span>＋</span> Create Ticket
+            </a>
+        </nav>
+
+        <div class="menu-label second-label">MANAGEMENT</div>
+
+        <nav>
+            <a href="#" class="nav-link">
+                <span>♙</span> Customers
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>◷</span> Activity
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <h4>Need Help?</h4>
+                <p>Our support team is always here for you.</p>
+                <button>Contact Support</button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">EA</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+                <span class="profile-dots">•••</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" placeholder="Search anything...">
+                    <small>⌘ K</small>
+                </div>
+
+                <button class="notification">♧<i></i></button>
+
+                <div class="top-avatar">EA</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Welcome to HelpDesk! 👋</h2>
+                <p>Here's what's happening with your support tickets today.</p>
+            </div>
+
+            <a href="#create-ticket" class="primary-button">
+                + Create New Ticket
+            </a>
+
+        </section>
+
+
+        <!-- Dynamic Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Tickets</span>
+                    <div class="stat-icon blue">▤</div>
+                </div>
+
+                <h2 id="totalTickets">0</h2>
+
+                <p><strong>All</strong> <span>support requests</span></p>
+
+                <div class="progress">
+                    <div class="progress-fill blue-fill"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Open Tickets</span>
+                    <div class="stat-icon orange">◷</div>
+                </div>
+
+                <h2 id="openTickets">0</h2>
+
+                <p><strong class="orange-text">Open</strong> <span>requests</span></p>
+
+                <div class="progress">
+                    <div class="progress-fill orange-fill"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <div class="stat-icon purple">⟳</div>
+                </div>
+
+                <h2 id="progressTickets">0</h2>
+
+                <p><strong class="purple-text">Active</strong> <span>requests</span></p>
+
+                <div class="progress">
+                    <div class="progress-fill purple-fill"></div>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Resolved</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+
+                <h2 id="resolvedTickets">0</h2>
+
+                <p><strong class="green-text">Completed</strong> <span>requests</span></p>
+
+                <div class="progress">
+                    <div class="progress-fill green-fill"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+
+
+            <!-- Recent Tickets -->
+            <section class="tickets-panel" id="tickets">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Tickets</h2>
+                        <p>Monitor and manage support requests.</p>
+                    </div>
+
+                    <button class="outline-button">View All →</button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>TICKET</th>
+                                <th>SUBJECT</th>
+                                <th>PRIORITY</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Database Tickets -->
+                        <tbody id="ticketsTable">
+
+                            <tr>
+                                <td colspan="4">Loading tickets...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Create Ticket -->
+            <section class="create-panel" id="create-ticket">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Create Ticket</h2>
+                        <p>Submit a new support request.</p>
+                    </div>
+
+                    <div class="form-icon">✎</div>
+
+                </div>
+
+
+                <form id="ticketForm">
+
+                    <label>Ticket Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter ticket subject..."
+                        required
+                    >
+
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe your issue in detail..."
+                        required
+                    ></textarea>
+
+
+                    <label>Priority Level</label>
+
+                    <select id="priority">
+
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+
+                    </select>
+
+
+                    <button type="submit" class="submit-button">
+                        Submit Ticket →
+                    </button>
+
+                </form>
+
+
+                <p class="form-note">
+                    ⓘ &nbsp; Our team will review your request shortly.
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <p>© 2026 HelpDesk. All rights reserved.</p>
+
+            <p>Support made simple. <span>♥</span></p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
