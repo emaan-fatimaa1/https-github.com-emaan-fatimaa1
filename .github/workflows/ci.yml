@@ -14,17 +14,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install Dependencies
-        run: npm ci
+      - name: Setup Application
+        uses: ./.github/actions/setup-node-app
 
       - name: Verify Dependencies
         run: npm ls --depth=0
@@ -35,16 +26,8 @@ jobs:
     needs: build
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install Dependencies
-        run: npm ci
+      - name: Setup Application
+        uses: ./.github/actions/setup-node-app
 
       - name: Check Server JavaScript
         run: node --check server.js

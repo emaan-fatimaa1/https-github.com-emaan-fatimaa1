@@ -1,0 +1,18 @@
+name: Setup Node Application
+description: Checkout code, setup Node.js and install dependencies
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+    - name: Install Dependencies
+      shell: bash
+      run: npm ci
