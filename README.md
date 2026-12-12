@@ -26,5 +26,5 @@ The HelpDesk dashboard provides a centralized interface for managing support tic
 
 ### Dashboard
 
-![HelpDesk Dashboard](screenshots/screencapture-16-178-142-18-3000-2026-12-12-10_16_25.png)
+![HelpDesk Dashboard](screenshots/screencapture-16-178-142-18-3000-2026-12-12-17_12_03.png)
 
