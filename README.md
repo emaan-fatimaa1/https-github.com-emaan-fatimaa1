@@ -22,29 +22,24 @@ A web-based support ticket management application integrated with an automated D
 
 ## 1. Project Overview
 
-HelpDesk is a web-based ticket management system designed to help users create, track, and manage support tickets efficiently.
+HelpDesk is a web-based ticket management system that allows users to create, track, update, and manage support tickets.
 
-The project demonstrates the integration of a web application with DevOps practices using GitHub Actions, Docker, Docker Hub, and AWS EC2.
+The project demonstrates practical DevOps implementation through GitHub Actions, Docker, Docker Hub, and AWS EC2.
 
-An automated CI/CD pipeline handles application building, validation, testing, container image publishing, deployment, and post-deployment health monitoring.
+An automated CI/CD pipeline handles application building, validation, testing, image publishing, deployment, and post-deployment health checks.
 
 ## 2. Application Preview
 
-The application provides a centralized dashboard for creating, managing, and tracking support tickets, including their priorities and statuses.
-
-### Application Interface
+The application provides a centralized dashboard for managing support tickets, including their priorities and statuses.
 
 ![HelpDesk Application](screenshots/screencapture-16-178-142-18-3000-2026-12-12-17_12_03.png)
 
 ## 3. Core Features
 
-- Create and manage support tickets.
-- View all submitted tickets.
-- Update ticket statuses.
-- Delete existing tickets.
+- Create, view, update, and delete support tickets.
 - Track ticket priorities and statuses.
 - Store ticket information in an SQLite database.
-- Verify application availability and database connectivity through a health-check endpoint.
+- Check application availability and database connectivity through a health endpoint.
 
 ## 4. Technology Stack
 
@@ -58,35 +53,29 @@ The application provides a centralized dashboard for creating, managing, and tra
 | Container Registry | Docker Hub |
 | Cloud Infrastructure | AWS EC2 |
 | Deployment Automation | AWS Systems Manager (SSM) |
-| Monitoring | Application Health Checks, Docker Logs, EC2 Resource Checks |
+| Monitoring | Health Checks, Docker Logs, EC2 Resource Checks |
 | Version Control | Git, GitHub |
 
 ## 5. System Architecture
 
-HelpDesk follows a client-server architecture. The frontend communicates with the Express.js backend through REST API requests, while the backend manages application logic and database operations.
+HelpDesk follows a client-server architecture. The frontend communicates with the Express.js backend through REST API requests, while the backend handles application logic and database operations.
 
 **Application Flow:**
 
 `User → Frontend → REST API → Express.js Backend → SQLite Database`
 
-**Main Components:**
-
-- **Frontend:** Provides the interface for managing support tickets.
-- **Backend:** Handles API requests, ticket operations, and application logic.
-- **Database:** Stores ticket information and maintains persistent data.
-
 ## 6. CI/CD Pipeline
 
 GitHub Actions automates the Continuous Integration and Continuous Deployment process.
 
-The pipeline consists of the following stages:
+### Pipeline Stages
 
-1. **Build:** Sets up the Node.js environment and installs project dependencies.
+1. **Build:** Sets up Node.js and installs project dependencies.
 2. **Validate:** Checks JavaScript files for syntax errors.
-3. **Test:** Executes automated tests using Jest and Supertest.
+3. **Test:** Runs automated tests using Jest and Supertest.
 4. **Docker:** Builds the application image and publishes it to Docker Hub.
-5. **Deploy:** Deploys the application to the appropriate AWS EC2 environment using AWS Systems Manager.
-6. **Monitor:** Performs application health checks after deployment.
+5. **Deploy:** Deploys the application to AWS EC2 using Systems Manager.
+6. **Monitor:** Performs health checks after deployment.
 
 ### Workflow Execution
 
@@ -96,62 +85,73 @@ The pipeline consists of the following stages:
 | Push to `main` | Build → Validate → Test → Docker → Deploy Production → Monitor |
 | Pull Request to `main` | Build → Validate → Test |
 
-Pull requests run CI checks without publishing Docker images or triggering deployment. When a pull request is merged into `main`, the resulting push triggers the production pipeline.
+Development and production deployments are managed through separate GitHub branches. Pull requests run CI checks without publishing images or deploying. Merging into `main` triggers the production pipeline.
 
 ### Reusable Composite Action
 
-A reusable GitHub composite action is configured to standardize Node.js setup across workflow jobs and reduce repeated configuration.
+A reusable GitHub composite action (`setup-node-app`) standardizes Node.js setup across workflow jobs and reduces repeated configuration.
 
-### Successful CI/CD Workflow Execution
-
-The GitHub Actions workflow automates application validation, testing, containerization, deployment, and post-deployment monitoring.
+### Successful Workflow Execution
 
 ![GitHub Actions Workflow](screenshots/Screenshot%202026-12-12%20161049.png)
 
 ### Docker Image Publishing
 
-The application Docker image is built and published to Docker Hub, making it available for deployment.
+The application image is built and published to Docker Hub.
 
 **Docker Hub Repository:** [emaanfatimaaa/helpdesk-app](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
 
 ![Docker Hub Image](screenshots/Screenshot%202026-12-12%20101209.png)
 
-## 7. Deployment & Environments
+## 7. Cloud Deployment
 
-The application is deployed on AWS EC2 using Docker containers. Deployment operations are automated through GitHub Actions and AWS Systems Manager (SSM).
+The application is deployed on AWS EC2 using Docker containers. GitHub Actions automates deployment through AWS Systems Manager (SSM).
 
 ### Environment Configuration
 
-| Environment | GitHub Branch | Application Port | Container |
+| Environment | Branch | Port | Container |
 |---|---|---:|---|
 | Development | `development` | 3000 | `helpdesk-container` |
 | Production | `main` | 3001 | `helpdesk-production` |
 
-### Deployment Process
+Both environments run on the same EC2 instance for this project demonstration, using separate containers, ports, and named Docker volumes.
 
-- GitHub Actions initiates deployment according to the target branch.
-- Docker pulls the application image from Docker Hub.
-- AWS Systems Manager executes deployment commands on the EC2 instance.
-- Separate Docker containers run the Development and Production environments.
-- Separate named Docker volumes maintain database data isolation between environments.
+### Database Persistence
 
-**Infrastructure Note:** Both environments currently run on the same EC2 instance for this project demonstration. They use separate containers, application ports, and named Docker volumes.
+Named Docker volumes maintain separate database storage for each environment:
+
+- Development: `helpdesk-data`
+- Production: `helpdesk-production-data`
+
+Database data remains persistent across container recreation as long as the associated volumes are retained.
+
+### GitHub Environments & Secrets
+
+Separate GitHub Environments are configured for Development and Production deployments.
+
+GitHub Secrets securely store deployment credentials:
+
+| Secret | Purpose |
+|---|---|
+| `DOCKERHUB_USERNAME` | Docker Hub authentication |
+| `DOCKERHUB_TOKEN` | Docker Hub access token |
+| `AWS_ACCESS_KEY_ID` | AWS authentication |
+| `AWS_SECRET_ACCESS_KEY` | AWS authentication |
+
+Credentials are accessed through GitHub Actions secrets instead of being hardcoded into workflow files.
 
 ## 8. Automated Testing
 
-Automated testing is implemented using Jest and Supertest to verify the application's API functionality.
+Jest and Supertest are used to verify API functionality.
 
 The test suite covers:
 
-- Ticket creation.
-- Retrieving tickets.
-- Updating ticket status.
-- Deleting tickets.
+- Ticket creation and retrieval.
+- Ticket status updates.
+- Ticket deletion.
 - Validation of missing ticket details.
 
-Tests can be executed locally and are also automatically run as part of the GitHub Actions CI pipeline.
-
-**Run tests locally:**
+Tests run locally and automatically in the GitHub Actions CI pipeline.
 
 ```bash
 npm test
@@ -159,21 +159,17 @@ npm test
 
 ## 9. Monitoring & Health Checks
 
-Monitoring checks help verify application availability, container status, application logs, and EC2 resource utilization.
+The project includes application health checks, Docker container checks, log inspection, and EC2 resource checks.
 
-| Monitoring Component | Purpose |
+| Component | Purpose |
 |---|---|
-| Application Health Check | Verifies application availability and database connectivity through the `/health` endpoint. |
-| Docker Container Monitoring | Checks container status and restart count. |
-| Application Logs | Uses Docker logs to inspect application activity and troubleshoot errors. |
-| EC2 Resource Checks | Checks CPU usage, memory utilization, and disk space. |
-| Automated Monitoring | GitHub Actions performs health checks after successful deployments. |
-
-These checks help verify that the application is running correctly after deployment.
+| Application Health | Verifies application and database connectivity through `/health`. |
+| Docker Monitoring | Checks container status and restart count. |
+| Application Logs | Uses Docker logs for troubleshooting. |
+| EC2 Resource Checks | Checks CPU, memory, and disk utilization. |
+| Automated Health Checks | GitHub Actions verifies application health after deployment. |
 
 ### Application Health Verification
-
-The `/health` endpoint confirms that the application is running and the database connection is active.
 
 ![Application Health Check](screenshots/Screenshot%202026-12-12%20161830.png)
 
@@ -182,18 +178,14 @@ The `/health` endpoint confirms that the application is running and the database
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/tickets` | Retrieve all tickets |
-| POST | `/api/tickets` | Create a new ticket |
+| POST | `/api/tickets` | Create a ticket |
 | PUT | `/api/tickets/:id` | Update ticket status |
 | DELETE | `/api/tickets/:id` | Delete a ticket |
 | GET | `/health` | Check application and database health |
 
 ## 11. Getting Started
 
-Follow these steps to run the application locally.
-
 ### Prerequisites
-
-Make sure the following tools are installed:
 
 - Node.js 22
 - npm
@@ -219,7 +211,7 @@ cd HelpDesk
 npm install
 ```
 
-**4. Run automated tests**
+**4. Run tests**
 
 ```bash
 npm test
@@ -231,17 +223,11 @@ npm test
 npm start
 ```
 
-**6. Open the application**
+Open the application at:
 
-Visit the following address in your browser:
-
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 ## 12. Project Structure
-
-The project is organized into separate directories for application code, database operations, automated testing, screenshots, and CI/CD configuration.
 
 ```text
 HelpDesk/
@@ -276,18 +262,14 @@ HelpDesk/
 
 ### Project Structure Preview
 
-The following screenshot shows the organization of the project files and directories in Visual Studio Code.
-
 ![Project Structure](screenshots/Screenshot%202026-12-12%20101000.png)
 
 ---
 
-## Project Information
-
 **Project:** HelpDesk – Automated Ticket Management System
 
-**Focus Areas:** DevOps | CI/CD | Docker | AWS EC2 | Deployment Automation | Monitoring
+**Focus Areas:** DevOps | CI/CD | Docker | AWS EC2 | Deployment Automation | Testing | Monitoring
 
-**Repository:** [GitHub](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
+**GitHub Repository:** [View Project](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
 
-**Docker Image:** [Docker Hub](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
+**Docker Hub:** [View Image](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
