@@ -12,6 +12,27 @@ function createApp(database) {
 
     // Frontend
     app.use(express.static(path.join(__dirname, 'public')));
+    // HEALTH CHECK API
+app.get('/health', (req, res) => {
+
+    try {
+        db.exec('SELECT 1');
+
+        res.status(200).json({
+            status: 'OK',
+            message: 'HelpDesk is healthy',
+            database: 'Connected'
+        });
+
+    } catch (error) {
+        res.status(503).json({
+            status: 'ERROR',
+            message: 'HelpDesk is unhealthy',
+            database: 'Unavailable'
+        });
+    }
+
+});
 
     // 1. CREATE TICKET API
     app.post('/api/tickets', (req, res) => {
