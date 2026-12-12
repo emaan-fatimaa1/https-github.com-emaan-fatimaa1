@@ -97,7 +97,13 @@ A reusable GitHub composite action is configured to standardize Node.js setup ac
 
 The GitHub Actions workflow successfully executes the build, validation, testing, and deployment pipeline.
 
-![GitHub Actions Workflow](screenshots/github-actions.png)
+![GitHub Actions Workflow](screenshots/Screenshot 2026-12-12 161049.png)
+
+### Docker Image Publishing
+
+The application Docker image is successfully built and published to Docker Hub.
+
+![Docker Hub Image](screenshots/docker-hub.png)
 
 ## 7. Deployment & Environments
 
