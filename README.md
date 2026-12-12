@@ -224,6 +224,12 @@ HelpDesk/
 
 ```
 
+### Project Files
+
+The project is organized into separate directories for application code, database operations, automated testing, and CI/CD configuration.
+
+![Project Structure](screenshots/project-structure.png)
+
 ---
 
 **Project:** HelpDesk – Automated Ticket Management System  
