@@ -159,7 +159,7 @@ jobs:
             --query "StandardOutputContent" \
             --output text
 
-              monitor-development:
+             
 
   monitor-development:
     name: Monitor Development Health
