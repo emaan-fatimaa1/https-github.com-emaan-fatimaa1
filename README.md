@@ -165,7 +165,7 @@ These checks help verify that the application is running correctly after deploym
 **1. Clone the repository**
 
 ```bash
-git clone <YOUR-REPOSITORY-URL>
+git clone https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1.git
 ```
 
 **2. Navigate to the project directory**
