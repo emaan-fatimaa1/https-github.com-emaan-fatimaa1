@@ -103,7 +103,7 @@ The GitHub Actions workflow successfully executes the build, validation, testing
 
 The application Docker image is successfully built and published to Docker Hub.
 
-![Docker Hub Image](screenshots/docker-hub.png)
+![Docker Hub Image](screenshots/Screenshot 2026-12-12 101209.png)
 
 ## 7. Deployment & Environments
 
@@ -153,6 +153,12 @@ Monitoring is implemented to verify application availability, container status, 
 | Automated Monitoring | GitHub Actions performs health checks after successful deployments. |
 
 These checks help verify that the application is running correctly after deployment.
+
+### Application Health Verification
+
+The health endpoint confirms that the application is running and the database connection is active.
+
+![Application Health Check](screenshots/health-check.png)
 
 ## 10. API Endpoints
 
