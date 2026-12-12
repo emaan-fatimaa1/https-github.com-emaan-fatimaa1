@@ -97,13 +97,13 @@ A reusable GitHub composite action is configured to standardize Node.js setup ac
 
 The GitHub Actions workflow successfully executes the build, validation, testing, and deployment pipeline.
 
-![GitHub Actions Workflow](screenshots/Screenshot 2026-12-12 161049.png)
+![GitHub Actions Workflow](screenshots/Screenshot%202026-12-12%20161049.png)
 
 ### Docker Image Publishing
 
 The application Docker image is successfully built and published to Docker Hub.
 
-![Docker Hub Image](screenshots/Screenshot 2026-12-12 101209.png)
+![Docker Hub Image](screenshots/Screenshot%202026-12-12%20101209.png)
 
 ## 7. Deployment & Environments
 
@@ -158,7 +158,7 @@ These checks help verify that the application is running correctly after deploym
 
 The health endpoint confirms that the application is running and the database connection is active.
 
-![Application Health Check](screenshots/Screenshot 2026-12-12 161830.png)
+![Application Health Check](screenshots/Screenshot%202026-12-12%20161830.png)
 
 ## 10. API Endpoints
 
@@ -246,7 +246,7 @@ HelpDesk/
 
 The project is organized into separate directories for application code, database operations, automated testing, and CI/CD configuration.
 
-![Project Structure](screenshots/Screenshot 2026-12-12 101000.png)
+![Project Structure](screenshots/Screenshot%202026-12-12%20101000.png)
 
 ---
 
