@@ -228,7 +228,7 @@ HelpDesk/
 
 The project is organized into separate directories for application code, database operations, automated testing, and CI/CD configuration.
 
-![Project Structure](screenshots/project-structure.png)
+![Project Structure](screenshots/Screenshot 2026-12-12 101000.png)
 
 ---
 
