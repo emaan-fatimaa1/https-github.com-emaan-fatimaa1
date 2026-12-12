@@ -158,7 +158,7 @@ These checks help verify that the application is running correctly after deploym
 
 The health endpoint confirms that the application is running and the database connection is active.
 
-![Application Health Check](screenshots/health-check.png)
+![Application Health Check](screenshots/Screenshot 2026-12-12 161830.png)
 
 ## 10. API Endpoints
 
