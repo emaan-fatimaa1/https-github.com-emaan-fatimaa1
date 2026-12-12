@@ -93,6 +93,12 @@ Pull requests run CI checks without publishing Docker images or triggering deplo
 
 A reusable GitHub composite action is configured to standardize Node.js setup across workflow jobs and reduce repeated configuration.
 
+### Successful CI/CD Workflow
+
+The GitHub Actions workflow successfully executes the build, validation, testing, and deployment pipeline.
+
+![GitHub Actions Workflow](screenshots/github-actions.png)
+
 ## 7. Deployment & Environments
 
 The application is deployed on AWS EC2 using Docker containers. Deployment operations are automated through GitHub Actions and AWS Systems Manager (SSM).
