@@ -38,8 +38,8 @@ jobs:
       - name: Check Server JavaScript
         run: node --check server.js
 
-      - name: Check Database JavaScript
-        run: node --check database/db.js
+      - name: Check Database Connection JavaScript
+        run: node --check database/pool.js
 
       - name: Check Frontend JavaScript
         run: node --check public/app.js
