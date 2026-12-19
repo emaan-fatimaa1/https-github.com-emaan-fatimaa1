@@ -78,6 +78,14 @@ jobs:
       - name: Build Docker Image
         run: docker build -t helpdesk-app .
 
+      - name: Run Trivy Security Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'helpdesk-app'
+          format: 'table'
+          exit-code: '0'
+          vuln-type: 'os,library'
+
       - name: Push Docker Image
         run: |
           docker tag helpdesk-app ${{ secrets.DOCKERHUB_USERNAME }}/helpdesk-app:latest
