@@ -118,7 +118,7 @@ jobs:
               "sudo docker pull emaanfatimaaa/helpdesk-app:latest",
               "sudo docker stop helpdesk-container || true",
               "sudo docker rm helpdesk-container || true",
-              "sudo docker run -d --restart unless-stopped -p 3000:3000 -v helpdesk-data:/app/database --name helpdesk-container emaanfatimaaa/helpdesk-app:latest"
+              sudo docker run -d --restart unless-stopped -p 3000:3000 --name helpdesk-container emaanfatimaaa/helpdesk-app:latest
             ]
           }
           EOF
