@@ -124,11 +124,7 @@ flowchart LR
     G --> H[AWS EC2]
     H --> I[HelpDesk Containers]
     I --> J[Supabase PostgreSQL]
-
-    I --> K[Prometheus]
-    K --> L[Grafana]
-    I --> M[Uptime Kuma]
-```
+    I --> K[Monitoring]
 
 ---
 ## 6. CI/CD Pipeline – GitHub Actions
