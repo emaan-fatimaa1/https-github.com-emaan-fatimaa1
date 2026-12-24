@@ -124,9 +124,8 @@ flowchart LR
     G --> H[AWS EC2]
     H --> I[HelpDesk Containers]
     I --> J[Supabase PostgreSQL]
-    I --> K[Monitoring]
-
----
+    I -.-> K[Monitoring]
+```
 ## 6. CI/CD Pipeline – GitHub Actions
 
 GitHub Actions is used to automate the application build, validation, testing, containerization, security scanning, and deployment process.
