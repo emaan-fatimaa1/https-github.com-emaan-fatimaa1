@@ -466,7 +466,6 @@ HelpDesk/
 │   ├── actions/
 │   │   └── setup-node-app/
 │   │       └── action.yml
-│   │
 │   └── workflows/
 │       └── ci.yml
 │
@@ -479,15 +478,18 @@ HelpDesk/
 │   ├── index.html
 │   └── style.css
 │
+├── screenshots/
+│
 ├── tests/
 │   └── tickets.test.js
 │
 ├── .dockerignore
 ├── .gitignore
-├── backend.js
 ├── Dockerfile
-├── package.json
+├── README.md
+├── backend.js
 ├── package-lock.json
+├── package.json
 └── server.js
 ```
 
