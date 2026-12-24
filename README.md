@@ -146,8 +146,9 @@ The workflow is triggered by code pushes and pull requests to the configured bra
 
 ### Pipeline Execution
 
-\<!-- Add successful GitHub Actions workflow screenshot here -->
+### CI/CD Pipeline Execution
 
+![GitHub Actions Pipeline Execution](screenshots/Screenshot%202026-12-12%20161049.png)
 The pipeline uses a reusable composite action for common Node.js setup tasks, reducing repeated configuration across workflow jobs.
 
 **Workflow file:** `.github/workflows/ci.yml`
