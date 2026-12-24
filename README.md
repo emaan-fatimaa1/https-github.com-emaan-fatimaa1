@@ -187,7 +187,7 @@ Both environments use the managed Supabase PostgreSQL database.
 
 [View Docker Hub Repository](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
 
-\<!-- Add Docker Hub image screenshot here -->
+![Docker Hub Repository](screenshots/Screenshot%202026-12-12%20101209.png)
 
 ---
 
