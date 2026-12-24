@@ -363,7 +363,9 @@ GET /health
 
 The health check verifies that the application is running and can communicate with the database.
 
-\<!-- Add application health check screenshot here -->
+### Application Health Check
+
+![HelpDesk Health Check](screenshots/Screenshot%202026-12-12%20161813.png)
 
 ---
 
