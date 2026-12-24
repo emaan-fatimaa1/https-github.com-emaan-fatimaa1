@@ -220,11 +220,16 @@ Database credentials and connection details are stored in environment variables 
 
 The database connection was tested successfully, and ticket creation and retrieval were verified through the application API.
 
-\<!-- Add Supabase database screenshot here -->
+### Supabase PostgreSQL Database
 
-\<!-- Add manual SQL insertion and resulting record screenshot here -->
+![Supabase PostgreSQL Database](screenshots/Screenshot%202026-12-19%20141820.png)
 
----
+### Database Records
+
+The following screenshot shows records manually inserted into the Supabase PostgreSQL database.
+
+![Manually Inserted Database Records](screenshots/Screenshot%202026-12-19%20141925.png)
+```
 
 ## 9. Automated Testing
 
