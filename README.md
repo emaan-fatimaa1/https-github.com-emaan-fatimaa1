@@ -502,14 +502,15 @@ HelpDesk/
 
 ---
 
+
+
+## Project Focus Areas
+
+Cloud Infrastructure | DevOps Automation | CI/CD Pipelines | Containerization | AWS Deployment | Security Scanning | Database Integration | Monitoring & Observability
+
 ---
 
-## Project Links
-
-- **GitHub Repository:** [View Project](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
-- **Docker Hub:** [View Docker Image](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
-
----
-
-**Developed by Emaan Fatima**  
-Aspiring Cloud & DevOps Engineer
+<p align="center">
+  Built with dedication by <strong>Emaan Fatima</strong><br>
+  Aspiring Cloud & DevOps Engineer
+</p>
