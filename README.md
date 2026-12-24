@@ -231,7 +231,6 @@ The following screenshot shows records manually inserted into the Supabase Postg
 ![Manually Inserted Database Records](screenshots/Screenshot%202026-12-19%20141925.png)
 
 ---
-
 ## 9. Automated Testing
 
 Automated API testing is implemented using Jest and Supertest.
@@ -250,6 +249,7 @@ The tests verify the application's API functionality and help identify issues be
 
 ```bash
 npm test
+```
 
 **Latest verified test result:** 5 tests passed.
 
@@ -272,10 +272,9 @@ The scan checks the container image for known vulnerabilities in its operating s
 
 The integrated scan reported operating system vulnerabilities and no Node.js package vulnerabilities in the displayed scan results.
 
-\<!-- Add Trivy scan results screenshot here -->
+<!-- Add Trivy scan results screenshot here -->
 
 ---
-
 ## 11. Monitoring & Observability
 
 Monitoring and observability are important parts of the HelpDesk DevOps implementation. They help track application health, collect system metrics, visualize performance information, and monitor service availability.
