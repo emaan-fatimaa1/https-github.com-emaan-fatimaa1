@@ -301,7 +301,9 @@ It collects time-series metrics from configured monitoring targets, helping obse
 - Tracks resource and performance-related information.
 - Provides metric queries for monitoring and analysis.
 
-\<!-- Add Prometheus dashboard screenshot here -->
+### Prometheus Dashboard
+
+![Prometheus](screenshots/Screenshot%202026-12-20%20230141.png)
 
 ### 11.2 Grafana – Metrics Visualization & Dashboards
 
@@ -316,7 +318,9 @@ It transforms collected metric data into graphs and visual panels, making it eas
 - Helps analyze performance trends.
 - Provides a centralized view of monitoring information.
 
-\<!-- Add Grafana dashboard screenshot here -->
+### Grafana Dashboard
+
+![Grafana](screenshots/Screenshot%202026-12-21%20214325.png)
 
 ### 11.3 Uptime Kuma – Availability Monitoring
 
@@ -331,7 +335,9 @@ It performs configured availability checks and displays whether monitored endpoi
 - Displays service status through a monitoring dashboard.
 - Helps identify application downtime and availability issues.
 
-\<!-- Add Uptime Kuma dashboard screenshot here -->
+### Uptime Kuma Dashboard
+
+![Uptime Kuma](screenshots/Screenshot%202026-12-20%20154150.png)
 
 ### Monitoring Tools – Summary
 
