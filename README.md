@@ -502,31 +502,8 @@ HelpDesk/
 
 ---
 
+**Focus Areas:** DevOps | CI/CD | Docker | AWS EC2 | Deployment Automation | Testing | Monitoring
 
+**GitHub Repository:** [View Project](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
 
-## Project Focus Areas
-
-This project demonstrates practical implementation of:
-
-- Application development and Docker containerization.
-- Managed database integration with Supabase PostgreSQL.
-- CI/CD automation using GitHub Actions.
-- Automated testing and container security scanning.
-- AWS EC2 cloud deployment using Systems Manager.
-- Metrics collection using Prometheus.
-- Monitoring dashboards and visualization using Grafana.
-- Application availability monitoring using Uptime Kuma.
-
----
-
-## Project Links
-
-- **GitHub Repository:** [HelpDesk](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
-- **Docker Hub:** [helpdesk-app](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
-
----
-
-<p align="center">
-  <strong>Developed by Emaan Fatima</strong><br>
-  Aspiring Cloud &amp; DevOps Engineer
-</p>
+**Docker Hub:** [View Image](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
