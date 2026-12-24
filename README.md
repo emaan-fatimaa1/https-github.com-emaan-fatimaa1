@@ -229,7 +229,8 @@ The database connection was tested successfully, and ticket creation and retriev
 The following screenshot shows records manually inserted into the Supabase PostgreSQL database.
 
 ![Manually Inserted Database Records](screenshots/Screenshot%202026-12-19%20141925.png)
-```
+
+---
 
 ## 9. Automated Testing
 
@@ -249,7 +250,6 @@ The tests verify the application's API functionality and help identify issues be
 
 ```bash
 npm test
-```
 
 **Latest verified test result:** 5 tests passed.
 
