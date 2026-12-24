@@ -51,8 +51,7 @@ The application is deployed on AWS EC2, with separate development and production
 
 The HelpDesk application provides a simple interface for managing support tickets.
 
-\<!-- Add HelpDesk application screenshot here -->
-
+![HelpDesk Application Preview](screenshots/screencapture-16-176-203-37-3000-2026-12-23-23_29_48.png)
 ---
 
 ## 3. Core Features
