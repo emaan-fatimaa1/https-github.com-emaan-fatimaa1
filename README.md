@@ -502,8 +502,14 @@ HelpDesk/
 
 ---
 
-**Focus Areas:** DevOps | CI/CD | Docker | AWS EC2 | Deployment Automation | Testing | Monitoring
+---
 
-**GitHub Repository:** [View Project](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
+## Project Links
 
-**Docker Hub:** [View Image](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
+- **GitHub Repository:** [View Project](https://github.com/emaan-fatimaa1/https-github.com-emaan-fatimaa1)
+- **Docker Hub:** [View Docker Image](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
+
+---
+
+**Developed by Emaan Fatima**  
+Aspiring Cloud & DevOps Engineer
