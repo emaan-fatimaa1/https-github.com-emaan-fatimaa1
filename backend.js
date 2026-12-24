@@ -1,149 +1,136 @@
 const express = require('express');
 const path = require('path');
 
-function createApp(database) {
-
+function createApp(pool) {
     const app = express();
 
-    const { db, saveDatabase } = database;
-
-    // Middleware
     app.use(express.json());
-
-    // Frontend
     app.use(express.static(path.join(__dirname, 'public')));
-    // HEALTH CHECK API
-app.get('/health', (req, res) => {
 
-    try {
-        db.exec('SELECT 1');
+    // HEALTH CHECK
+    app.get('/health', async (req, res) => {
+        try {
+            await pool.query('SELECT 1');
 
-        res.status(200).json({
-            status: 'OK',
-            message: 'HelpDesk is healthy',
-            database: 'Connected'
-        });
-
-    } catch (error) {
-        res.status(503).json({
-            status: 'ERROR',
-            message: 'HelpDesk is unhealthy',
-            database: 'Unavailable'
-        });
-    }
-
-});
-
-    // 1. CREATE TICKET API
-    app.post('/api/tickets', (req, res) => {
-
-        const { title, description, priority } = req.body;
-
-        if (!title || !description || !priority) {
-            return res.status(400).json({
-                message: 'Please provide all ticket details.'
+            res.status(200).json({
+                status: 'OK',
+                message: 'HelpDesk is healthy',
+                database: 'Connected'
+            });
+        } catch (error) {
+            res.status(503).json({
+                status: 'ERROR',
+                message: 'HelpDesk is unhealthy',
+                database: 'Unavailable'
             });
         }
-
-        db.run(
-            `INSERT INTO tickets (title, description, priority)
-             VALUES (?, ?, ?)`,
-            [title, description, priority]
-        );
-
-        saveDatabase();
-
-        res.status(201).json({
-            message: 'Ticket created successfully!'
-        });
-
     });
 
-    // 2. GET ALL TICKETS API
-    app.get('/api/tickets', (req, res) => {
+    // CREATE TICKET
+    app.post('/api/tickets', async (req, res) => {
+        try {
+            const { title, description, priority } = req.body;
 
-        const result = db.exec('SELECT * FROM tickets');
+            if (!title || !description || !priority) {
+                return res.status(400).json({
+                    message: 'Please provide all ticket details.'
+                });
+            }
 
-        const tickets = result.length > 0
-            ? result[0].values.map(row => ({
-                id: row[0],
-                title: row[1],
-                description: row[2],
-                priority: row[3],
-                status: row[4],
-                created_at: row[5]
-            }))
-            : [];
+            await pool.query(
+                `INSERT INTO tickets (title, description, priority)
+                 VALUES ($1, $2, $3)`,
+                [title, description, priority]
+            );
 
-        res.json(tickets);
-
+            res.status(201).json({
+                message: 'Ticket created successfully!'
+            });
+        } catch (error) {
+            console.error('Create ticket error:', error.message);
+            res.status(500).json({
+                message: 'Failed to create ticket.'
+            });
+        }
     });
 
-    // 3. UPDATE TICKET API
-    app.put('/api/tickets/:id', (req, res) => {
+    // GET ALL TICKETS
+    app.get('/api/tickets', async (req, res) => {
+        try {
+            const result = await pool.query(
+                'SELECT * FROM tickets ORDER BY created_at DESC'
+            );
 
-        const { id } = req.params;
-        const { status } = req.body;
-
-        const allowedStatuses = ['Open', 'In Progress', 'Resolved'];
-
-        if (!allowedStatuses.includes(status)) {
-            return res.status(400).json({
-                message: 'Invalid ticket status.'
+            res.json(result.rows);
+        } catch (error) {
+            console.error('Get tickets error:', error.message);
+            res.status(500).json({
+                message: 'Failed to fetch tickets.'
             });
         }
-
-        const result = db.exec(
-            'SELECT id FROM tickets WHERE id = ?',
-            [Number(id)]
-        );
-
-        if (result.length === 0 || result[0].values.length === 0) {
-            return res.status(404).json({
-                message: 'Ticket not found.'
-            });
-        }
-
-        db.run(
-            'UPDATE tickets SET status = ? WHERE id = ?',
-            [status, Number(id)]
-        );
-
-        saveDatabase();
-
-        res.json({
-            message: 'Ticket status updated successfully!'
-        });
-
     });
 
-    // 4. DELETE TICKET API
-    app.delete('/api/tickets/:id', (req, res) => {
+    // UPDATE TICKET
+    app.put('/api/tickets/:id', async (req, res) => {
+        try {
+            const { id } = req.params;
+            const { status } = req.body;
 
-        const { id } = req.params;
+            const allowedStatuses = ['Open', 'In Progress', 'Resolved'];
 
-        const result = db.exec(
-            'SELECT id FROM tickets WHERE id = ?',
-            [Number(id)]
-        );
+            if (!allowedStatuses.includes(status)) {
+                return res.status(400).json({
+                    message: 'Invalid ticket status.'
+                });
+            }
 
-        if (result.length === 0 || result[0].values.length === 0) {
-            return res.status(404).json({
-                message: 'Ticket not found.'
+            const result = await pool.query(
+                'UPDATE tickets SET status = $1 WHERE id = $2 RETURNING id',
+                [status, id]
+            );
+
+            if (result.rowCount === 0) {
+                return res.status(404).json({
+                    message: 'Ticket not found.'
+                });
+            }
+
+            res.json({
+                message: 'Ticket status updated successfully!'
+            });
+        } catch (error) {
+            console.error('Update ticket error:', error.message);
+            res.status(500).json({
+                message: 'Failed to update ticket.'
             });
         }
+    });
 
-        db.run(
-            'DELETE FROM tickets WHERE id = ?',
-            [Number(id)]
-        );
+    // DELETE TICKET
+    app.delete('/api/tickets/:id', async (req, res) => {
+        try {
+            const { id } = req.params;
 
-        saveDatabase();
+            const result = await pool.query(
+                'DELETE FROM tickets WHERE id = $1 RETURNING id',
+                [id]
+            );
 
-        res.json({
-            message: 'Ticket deleted successfully!'
-        });
+            if (result.rowCount === 0) {
+                return res.status(404).json({
+                    message: 'Ticket not found.'
+                });
+            }
 
+            res.json({
+                message: 'Ticket deleted successfully!'
+            });
+        } catch (error) {
+            console.error('Delete ticket error:', error.message);
+            res.status(500).json({
+                message: 'Failed to delete ticket.'
+            });
+        }
     });
 
     return app;

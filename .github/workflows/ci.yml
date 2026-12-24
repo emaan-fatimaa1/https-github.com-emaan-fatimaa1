@@ -38,8 +38,8 @@ jobs:
       - name: Check Server JavaScript
         run: node --check server.js
 
-      - name: Check Database JavaScript
-        run: node --check database/db.js
+      - name: Check Database Connection JavaScript
+        run: node --check database/pool.js
 
       - name: Check Frontend JavaScript
         run: node --check public/app.js
@@ -78,11 +78,20 @@ jobs:
       - name: Build Docker Image
         run: docker build -t helpdesk-app .
 
+      - name: Run Trivy Security Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'helpdesk-app'
+          format: 'table'
+          exit-code: '0'
+          vuln-type: 'os,library'
+
       - name: Push Docker Image
         run: |
           docker tag helpdesk-app ${{ secrets.DOCKERHUB_USERNAME }}/helpdesk-app:latest
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/helpdesk-app:latest
 
+    
   deploy-development:
     name: Deploy to Development
     runs-on: ubuntu-latest
@@ -101,16 +110,22 @@ jobs:
       - name: Deploy HelpDesk to CloudForge EC2
         env:
           EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
         run: |
-          cat <<'EOF' > ssm-parameters.json
+          set -e
+
+          DB_ENV_B64=$(printf 'DATABASE_URL=%s' "$DATABASE_URL" | base64 -w 0)
+
+          cat <<EOF > ssm-parameters.json
           {
             "commands": [
-              "sudo docker volume create helpdesk-data",
+              "echo '$DB_ENV_B64' | base64 -d | sudo tee /etc/helpdesk-development.env > /dev/null",
+              "sudo chmod 600 /etc/helpdesk-development.env",
               "sudo docker pull emaanfatimaaa/helpdesk-app:latest",
               "sudo docker stop helpdesk-container || true",
               "sudo docker rm helpdesk-container || true",
-              "sudo docker run -d --restart unless-stopped -p 3000:3000 -v helpdesk-data:/app/database --name helpdesk-container emaanfatimaaa/helpdesk-app:latest"
+              "sudo docker run -d --restart unless-stopped -p 3000:3000 --env-file /etc/helpdesk-development.env --name helpdesk-container emaanfatimaaa/helpdesk-app:latest"
             ]
           }
           EOF
@@ -158,6 +173,7 @@ jobs:
             --instance-id "$EC2_INSTANCE_ID" \
             --query "StandardOutputContent" \
             --output text
+
 
              
 
@@ -284,6 +300,7 @@ jobs:
           exit 1
 
 
+  
   deploy-production:
     name: Deploy to Production
     runs-on: ubuntu-latest
@@ -302,16 +319,22 @@ jobs:
       - name: Deploy HelpDesk to Production
         env:
           EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
         run: |
-          cat <<'EOF' > ssm-parameters.json
+          set -e
+
+          DB_ENV_B64=$(printf 'DATABASE_URL=%s' "$DATABASE_URL" | base64 -w 0)
+
+          cat <<EOF > ssm-parameters.json
           {
             "commands": [
-              "sudo docker volume create helpdesk-production-data",
+              "echo '$DB_ENV_B64' | base64 -d | sudo tee /etc/helpdesk-production.env > /dev/null",
+              "sudo chmod 600 /etc/helpdesk-production.env",
               "sudo docker pull emaanfatimaaa/helpdesk-app:latest",
               "sudo docker stop helpdesk-production || true",
               "sudo docker rm helpdesk-production || true",
-              "sudo docker run -d --restart unless-stopped -p 3001:3000 -v helpdesk-production-data:/app/database --name helpdesk-production emaanfatimaaa/helpdesk-app:latest"
+              "sudo docker run -d --restart unless-stopped -p 3001:3000 --env-file /etc/helpdesk-production.env --name helpdesk-production emaanfatimaaa/helpdesk-app:latest"
             ]
           }
           EOF
