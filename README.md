@@ -187,10 +187,11 @@ Both environments use the managed Supabase PostgreSQL database.
 
 [View Docker Hub Repository](https://hub.docker.com/r/emaanfatimaaa/helpdesk-app)
 
+### Docker Hub Repository
+
 ![Docker Hub Repository](screenshots/Screenshot%202026-12-12%20101209.png)
 
 ---
-
 ## 8. Database Migration – SQLite to Supabase PostgreSQL
 
 The original HelpDesk application used a local SQLite database. To improve database management and support cloud deployment, the application was migrated to Supabase PostgreSQL.
