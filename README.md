@@ -268,12 +268,6 @@ Trivy is integrated into the GitHub Actions CI/CD pipeline to scan the Docker im
 
 The scan checks the container image for known vulnerabilities in its operating system packages and application dependencies.
 
-### Scan Results
-
-The integrated scan reported operating system vulnerabilities and no Node.js package vulnerabilities in the displayed scan results.
-
-<!-- Add Trivy scan results screenshot here -->
-
 ---
 ## 11. Monitoring & Observability
 
